@@ -5,6 +5,28 @@ date: 2020-12-27 19:23:24
 
 一些快速记录的笔记
 
+## 让 https 的 submodule 走 ssh
+
+_2026/12/02_
+
+项目的 submodule 写的是 https://，但平时习惯用 SSH 拉代码，不想每次输密码也不想改 .gitmodules 影响别人，配一条 insteadOf 就行：
+
+```bash
+git config --global url."git@git.example.com:".insteadOf "https://git.example.com/"
+
+# 非 22 端口需要写成完整 ssh:// 格式（结尾是 / 不是 :）
+# git config --global url."ssh://git@git.example.com:2222/".insteadOf "https://git.example.com/"
+```
+
+几点注意：
+
+- 替换是按前缀匹配的，结尾的 `/` 和 `:` 要对齐
+- 只想 push 走 SSH、拉取保持 HTTPS，换成 `pushInsteadOf`
+
+ref:
+
+- [git-config: url.<base>.insteadOf](https://git-scm.com/docs/git-config#Documentation/git-config.txt-urlltbasegtinsteadOf)
+
 ## git view-diff
 
 _2026/10/15_
