@@ -6,6 +6,10 @@
     <span aria-hidden="true">·</span>
     <span><%= theme.footer.license %></span>
     <% } %>
+    <% if (theme.footer && theme.footer.icp) { %>
+    <span aria-hidden="true">·</span>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><%= theme.footer.icp %></a>
+    <% } %>
     <span aria-hidden="true">·</span>
     <a href="<%= url_for('llms.txt') %>">llms.txt</a>
     <span aria-hidden="true">·</span>
